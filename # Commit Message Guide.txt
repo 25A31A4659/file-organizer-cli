@@ -1,0 +1,36 @@
+# Commit Message Guide
+
+This project follows a clean and professional commit style.  
+Each commit should be **concise, descriptive, and action‑oriented**.
+
+---
+
+## ✅ Examples
+
+- `Initialized project structure`
+- `Added file moving logic`
+- `Implemented extension-based folder creation`
+- `Added menu-driven CLI interface`
+- `Improved error handling for directory operations`
+- `Updated README with usage example`
+- `Added ASCII folder tree to documentation`
+- `Refactored code for cross-platform compatibility`
+- `Fixed bug in file extension detection`
+- `Enhanced user prompts for clarity`
+
+---
+
+## 📌 Best Practices
+- Use **present tense** (e.g., "Add feature" not "Added feature").
+- Keep messages **short but meaningful**.
+- Group related changes into a single commit.
+- Avoid vague messages like "update" or "fix".
+- Prefix commits with context if needed (e.g., `docs:`, `feat:`, `fix:`).
+
+---
+
+## 📝 Sample Workflow
+1. Make changes locally.
+2. Stage files:
+   ```bash
+   git add file_organizer.c README.md

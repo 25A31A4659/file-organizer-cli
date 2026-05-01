@@ -1,0 +1,85 @@
+C PROGRAM 
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <dirent.h>
+#include <sys/stat.h>
+
+#ifdef _WIN32
+#include <direct.h>
+#define mkdir(path,mode) _mkdir(path)
+#else
+#include <unistd.h>
+#endif
+
+// Function to get file extension
+char* get_extension(const char* filename) {
+    char *dot = strrchr(filename, '.');
+    if(!dot || dot == filename) return NULL;
+    return dot + 1;
+}
+
+// Function to organize files
+void organize_files(const char* path) {
+    DIR *dir;
+    struct dirent *entry;
+
+    dir = opendir(path);
+    if (dir == NULL) {
+        perror("Unable to open directory");
+        return;
+    }
+
+    while ((entry = readdir(dir)) != NULL) {
+        if (entry->d_type == DT_REG) { // Regular file
+            char *ext = get_extension(entry->d_name);
+            if (ext) {
+                char folder[256];
+                snprintf(folder, sizeof(folder), "%s/%s", path, ext);
+
+                // Create folder if not exists
+                mkdir(folder, 0777);
+
+                // Build source and destination paths
+                char src[256], dest[256];
+                snprintf(src, sizeof(src), "%s/%s", path, entry->d_name);
+                snprintf(dest, sizeof(dest), "%s/%s/%s", path, ext, entry->d_name);
+
+                // Move file
+                if (rename(src, dest) == 0) {
+                    printf("Moved: %s -> %s\n", src, dest);
+                } else {
+                    perror("Error moving file");
+                }
+            }
+        }
+    }
+    closedir(dir);
+}
+
+int main() {
+    char path[256];
+    int choice;
+
+    while (1) {
+        printf("\n=== File Organizer CLI ===\n");
+        printf("1. Organize files in directory\n");
+        printf("2. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            printf("Enter directory path: ");
+            scanf("%s", path);
+            organize_files(path);
+        } else if (choice == 2) {
+            printf("Exiting...\n");
+            break;
+        } else {
+            printf("Invalid choice. Try again.\n");
+        }
+    }
+
+    return 0;
+}

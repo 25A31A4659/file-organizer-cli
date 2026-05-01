@@ -1,0 +1,64 @@
+markdown
+# File Organizer CLI (C)
+
+A simple command‑line utility written in **C** that organizes files in a given directory by their extensions.  
+For example, `.txt` files go into a `txt/` folder, `.jpg` files into `jpg/`, etc.
+
+---
+
+## ✨ Features
+- Menu‑driven CLI interface
+- Automatically creates folders based on file extensions
+- Moves files into their respective folders
+- Cross‑platform (Linux/Unix, Windows)
+
+---
+
+## 📦 Compilation
+```bash
+gcc file_organizer.c -o organizer
+▶️ Usage
+Run the program:
+
+bash
+./organizer
+Menu options:
+
+Organize files in a directory
+
+Exit
+
+When prompted, enter the path of the directory you want to organize.
+
+📂 Example
+Before:
+
+Code
+project/
+├── notes.txt
+├── image.jpg
+├── code.c
+After running organizer:
+
+Code
+project/
+├── txt/
+│   └── notes.txt
+├── jpg/
+│   └── image.jpg
+├── c/
+│   └── code.c
+📝 Notes
+Works only on regular files (ignores subdirectories).
+
+Make sure you have write permissions in the target directory.
+
+On Windows, use backslashes (\) in paths.
+
+🔖 Tags
+C CLI file-management utility automation open-source
+
+Code
+
+This README is recruiter‑friendly, concise, and professional. It highlights **features, compilation, usage, and examples** with an ASCII folder tree for clarity.  
+
